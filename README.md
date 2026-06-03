@@ -1,388 +1,320 @@
-Store Intelligence Platform
-===========================
+# Store Intelligence Platform
 
-AI-assisted retail analytics platform built for the Purplle Engineering Hiring Challenge. The system processes anonymised CCTV footage and generates real-time operational insights including visitor analytics, conversion funnels, queue monitoring, heatmaps, and POS-linked metrics.
+> AI-assisted retail analytics platform built for the **Purplle Engineering Hiring Challenge**. Processes anonymised CCTV footage and surfaces real-time operational insights — visitor analytics, conversion funnels, queue monitoring, heatmaps, and POS-linked metrics.
 
-North Star Metric
------------------
+---
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   Offline Store Conversion Rate  = visitors who completed billing ÷ total unique visitors   `
+## North Star Metric
 
-The pipeline transforms raw CCTV footage into structured behavioural events and surfaces realtime intelligence through a FastAPI backend and React dashboard.
+```
+Offline Store Conversion Rate = visitors who completed billing ÷ total unique visitors
+```
 
-Features
-========
+---
 
-*   YOLOv8n + ByteTrack visitor detection/tracking
-    
-*   Re-entry handling using lightweight appearance fingerprinting
-    
-*   Staff/customer classification heuristics
-    
-*   Real-time analytics API with FastAPI
-    
-*   Queue depth and abandonment monitoring
-    
-*   Conversion funnel analytics
-    
-*   Zone heatmaps and dwell aggregation
-    
-*   POS transaction correlation
-    
-*   Idempotent event ingestion
-    
-*   React + Vite live dashboard
-    
-*   Rich terminal dashboard
-    
-*   Dockerised deployment
-    
+## Features
 
-Architecture
-============
+- **Visitor Detection & Tracking** — YOLOv8n + ByteTrack with re-entry handling via appearance fingerprinting
+- **Staff/Customer Classification** — lightweight heuristics to filter out staff from visitor counts
+- **Queue Monitoring** — depth estimation, dwell persistence, and abandonment detection
+- **Conversion Funnel Analytics** — zone-level drop-off tracking end-to-end
+- **Zone Heatmaps** — spatial dwell aggregation across store layout
+- **POS Correlation** — links behavioural events to transaction data
+- **Idempotent Event Ingestion** — safe to replay event streams without duplicate inflation
+- **React + Vite Dashboard** — live web UI with 4 pages
+- **Terminal Dashboard** — rich CLI view for quick ops monitoring
+- **Dockerised Deployment** — single `docker compose up` to run everything
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   CCTV Clips      │      ▼  YOLOv8n Detection      │      ▼  ByteTrack Tracking + Re-ID      │      ▼  Structured Event Stream      │      ▼  POST /events/ingest      │      ▼  SQLite Analytics Store      │      ├── /metrics      ├── /funnel      ├── /heatmap      ├── /anomalies      └── /health              │              ▼  React Dashboard + Terminal Dashboard   `
+---
 
-Quick Start (Local)
-===================
+## Architecture
 
-1\. Clone Repository
---------------------
+```
+CCTV Clips
+    │
+    ▼
+YOLOv8n Detection
+    │
+    ▼
+ByteTrack Tracking + Re-ID
+    │
+    ▼
+Structured Event Stream
+    │
+    ▼
+POST /events/ingest
+    │
+    ▼
+SQLite Analytics Store
+    │
+    ├── /metrics
+    ├── /funnel
+    ├── /heatmap
+    ├── /anomalies
+    └── /health
+    │
+    ▼
+React Dashboard + Terminal Dashboard
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   git clone   cd store-intelligence   `
+---
 
-2\. Install Git LFS (Required)
-------------------------------
+## Quick Start (Local)
 
-The CCTV clips are stored using Git LFS.
+### 1. Clone the Repository
 
-### Windows
+```bash
+git clone <repo-url>
+cd store-intelligence
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   winget install GitHub.GitLFS   `
+### 2. Install Git LFS (Required)
 
-### Mac
+The CCTV clips are stored via Git LFS. Skipping this step leaves `.mp4` files as tiny pointer files and causes OpenCV/FFmpeg to fail with `moov atom not found`.
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   brew install git-lfs   `
+```bash
+# macOS
+brew install git-lfs
 
-### Linux
+# Linux
+sudo apt install git-lfs
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   sudo apt install git-lfs   `
+# Windows
+winget install GitHub.GitLFS
+```
 
-Then run:
+Then pull the actual footage:
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   git lfs install  git lfs pull   `
+```bash
+git lfs install
+git lfs pull
+```
 
-Without this step the .mp4 files will remain tiny pointer files and OpenCV/FFmpeg fails with:
+### 3. Create a Virtual Environment
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   moov atom not found   `
+```bash
+# Linux / macOS
+python3 -m venv .venv
+source .venv/bin/activate
 
-3\. Create Virtual Environment
-------------------------------
+# Windows PowerShell
+python -m venv .venv
+.venv\Scripts\activate
 
-### Linux / Mac
+# Windows Git Bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python3 -m venv .venv  source .venv/bin/activate   `
+### 4. Install Dependencies
 
-### Windows PowerShell
+```bash
+pip install -r requirements.txt \
+            -r requirements-pipeline.txt \
+            -r requirements-dashboard.txt
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python -m venv .venv  .venv\Scripts\activate   `
+### 5. Start the Backend API
 
-### Windows Git Bash
+```bash
+bash start.sh --api-only
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python -m venv .venv  source .venv/Scripts/activate   `
+| URL | Purpose |
+|-----|---------|
+| `http://localhost:8000` | API base |
+| `http://localhost:8000/docs` | Swagger UI |
+| `http://localhost:8000/health` | Health check |
 
-4\. Install Dependencies
-------------------------
+### 6. Start the Web Dashboard
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pip install -r requirements.txt \  -r requirements-pipeline.txt \  -r requirements-dashboard.txt   `
+```bash
+cd web
+npm install
+npm run dev
+```
 
-5\. Start Backend API
----------------------
+Dashboard: `http://localhost:5173`
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   bash start.sh --api-only   `
+---
 
-API:
+## Docker Setup
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   http://localhost:8000   `
-
-Swagger Docs:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   http://localhost:8000/docs   `
-
-Health Endpoint:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   http://localhost:8000/health   `
-
-6\. Start Web Dashboard
------------------------
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   cd web  npm install  npm run dev   `
-
-Dashboard:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   http://localhost:5173   `
-
-Docker Setup
-============
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   docker compose up --build   `
+```bash
+docker compose up --build
+```
 
 Optional profiles:
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   docker compose --profile dashboard up  docker compose --profile pipeline up   `
+```bash
+docker compose --profile dashboard up   # include web dashboard
+docker compose --profile pipeline up    # include detection pipeline
+```
 
-Detection Pipeline
-==================
+Pre-generated event streams under `events/` are auto-seeded at startup.
 
-The detection layer uses YOLOv8n + ByteTrack to process CCTV footage and emit structured behavioural events.
+---
 
-Single Clip
------------
+## Detection Pipeline
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python pipeline/detect.py \      --video "Updated-resorces/Store 1/CAM 1 - zone.mp4" \      --store-id STORE_BLR_001 \      --camera-id CAM_ENTRY_01 \      --layout store_layout.json \      --output events/output.jsonl \      --clip-start 2026-04-10T10:00:00Z \      --api-url http://localhost:8000   `
+### Single Clip
 
-Full Store Processing
----------------------
+```bash
+python pipeline/detect.py \
+    --video "Updated-resorces/Store 1/CAM 1 - zone.mp4" \
+    --store-id STORE_BLR_001 \
+    --camera-id CAM_ENTRY_01 \
+    --layout store_layout.json \
+    --output events/output.jsonl \
+    --clip-start 2026-04-10T10:00:00Z \
+    --api-url http://localhost:8000
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   bash pipeline/run.sh --store 1  bash pipeline/run.sh --store 2   `
+### Full Store Processing
 
-Batch Event Ingestion
----------------------
+```bash
+bash pipeline/run.sh --store 1
+bash pipeline/run.sh --store 2
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python pipeline/ingest_batch.py \      --events events/output.jsonl \      --api-url http://localhost:8000 \      --batch-size 500   `
+### Batch Event Ingestion
 
-Pre-generated event streams are bundled under events/ and auto-seeded during Docker startup.
+```bash
+python pipeline/ingest_batch.py \
+    --events events/output.jsonl \
+    --api-url http://localhost:8000 \
+    --batch-size 500
+```
 
-Dashboard
-=========
+---
+
+## API Reference
+
+**Base URL:** `http://localhost:8000`
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/events/ingest` | Batch event ingestion |
+| `GET` | `/stores/{id}/metrics` | Visitor + conversion metrics |
+| `GET` | `/stores/{id}/funnel` | Funnel analytics |
+| `GET` | `/stores/{id}/heatmap` | Zone heatmap + dwell |
+| `GET` | `/stores/{id}/anomalies` | Queue/conversion anomalies |
+| `GET` | `/stores/{id}/cameras` | Camera-level analytics |
+| `GET` | `/stores/{id}/pos` | POS analytics |
+| `GET` | `/health` | Feed + service health |
+
+**Example:**
+
+```bash
+curl "http://localhost:8000/stores/STORE_BLR_001/metrics?date=2026-04-10"
+```
+
+---
+
+## Dashboard
 
 The React dashboard visualises:
 
-*   Unique visitors
-    
-*   Conversion rate
-    
-*   Queue depth
-    
-*   Revenue metrics
-    
-*   Camera activity
-    
-*   Heatmap analytics
-    
-*   Funnel drop-offs
-    
-*   Zone dwell time
-    
-*   Re-entry tracking
-    
+- Unique visitors and conversion rate
+- Queue depth and revenue metrics
+- Camera activity and heatmap analytics
+- Funnel drop-offs and zone dwell time
+- Re-entry tracking
 
-Pages:
+**Pages:** Dashboard · Cameras · Analytics · POS Sales
 
-*   Dashboard
-    
-*   Cameras
-    
-*   Analytics
-    
-*   POS Sales
-    
+### Terminal Dashboard
 
-Terminal Dashboard
-------------------
+```bash
+python dashboard/live.py \
+    --store-id STORE_BLR_001 \
+    --api-url http://localhost:8000
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python dashboard/live.py \      --store-id STORE_BLR_001 \      --api-url http://localhost:8000   `
+Shows visitor count, conversion rate, queue depth, top dwell zones, active anomalies, and funnel metrics in the terminal.
 
-Displays:
+---
 
-*   visitor count
-    
-*   conversion rate
-    
-*   queue depth
-    
-*   top dwell zones
-    
-*   active anomalies
-    
-*   funnel metrics
-    
+## Running Tests
 
-API Endpoints
-=============
-
-Base URL:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   http://localhost:8000   `
-
-MethodEndpointDescriptionPOST/events/ingestBatch event ingestionGET/stores/{id}/metricsVisitor + conversion metricsGET/stores/{id}/funnelFunnel analyticsGET/stores/{id}/heatmapZone heatmap + dwellGET/stores/{id}/anomaliesQueue/conversion anomaliesGET/stores/{id}/camerasCamera-level analyticsGET/stores/{id}/posPOS analyticsGET/healthFeed + service health
-
-Example:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   curl "http://localhost:8000/stores/STORE_BLR_001/metrics?date=2026-04-10"   `
-
-Engineering Notes
-=================
-
-Why YOLOv8n?
-------------
-
-YOLOv8n provided the best latency/accuracy tradeoff during local testing while remaining lightweight enough for CPU-based realtime inference.
-
-The challenge prioritises engineering judgement and operational reliability over benchmark-heavy model selection.
-
-Re-entry Handling
------------------
-
-The tracking pipeline combines:
-
-*   ByteTrack temporal continuity
-    
-*   torso HSV histograms
-    
-*   appearance fingerprinting
-    
-*   cosine similarity matching
-    
-
-to reduce duplicate visitor inflation during short-duration exits and re-entries.
-
-Queue Detection
----------------
-
-Queue anomalies are estimated using:
-
-*   billing-zone occupancy
-    
-*   dwell persistence
-    
-*   rolling queue depth
-    
-*   abandonment heuristics
-    
-
-This remained lightweight while still producing stable operational signals.
-
-Real Issues Encountered During Development
-==========================================
-
-Git LFS Footage Problem
------------------------
-
-Downloading the repository as a ZIP initially produced invalid .mp4 pointer files instead of the actual CCTV clips.
-
-This caused FFmpeg/OpenCV failures:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   moov atom not found   `
-
-Resolved using:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   git lfs install  git lfs pull   `
-
-Windows + Git Bash Virtual Environment Issues
----------------------------------------------
-
-The original startup scripts assumed Unix virtual environment paths:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   .venv/bin/python   `
-
-which caused issues under Windows Git Bash environments where Python executables exist under:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   .venv/Scripts/python.exe   `
-
-Startup commands and scripts were validated under:
-
-*   PowerShell
-    
-*   Git Bash
-    
-*   local Docker setup
-    
-
-CPU Throughput Tradeoff
------------------------
-
-Running inference on every frame saturated CPU usage during testing and reduced ingest throughput.
-
-Frame skipping (FRAME\_STEP=3) was retained as the default compromise between:
-
-*   realtime responsiveness
-    
-*   stable tracking
-    
-*   acceptable event fidelity
-    
-
-Running Tests
-=============
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pip install -r requirements-test.txt  pytest   `
+```bash
+pip install -r requirements-test.txt
+pytest
+```
 
 Specific suites:
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pytest tests/test_pipeline.py -v  pytest tests/test_metrics.py -v  pytest tests/test_anomalies.py -v   `
+```bash
+pytest tests/test_pipeline.py -v
+pytest tests/test_metrics.py -v
+pytest tests/test_anomalies.py -v
+```
 
-Coverage:
+Coverage report:
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pytest --cov=app --cov=pipeline --cov-report=html   `
+```bash
+pytest --cov=app --cov=pipeline --cov-report=html
+```
 
-Coverage includes:
+Test coverage includes: event ingestion, deduplication, zero-purchase stores, re-entry handling, anomaly generation, empty store periods, and health endpoint validation.
 
-*   event ingestion
-    
-*   deduplication
-    
-*   zero-purchase stores
-    
-*   re-entry handling
-    
-*   anomaly generation
-    
-*   empty store periods
-    
-*   health endpoint validation
-    
+---
 
-Project Structure
-=================
+## Engineering Notes
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   store-intelligence/  ├── pipeline/  ├── app/  ├── web/  ├── dashboard/  ├── tests/  ├── docs/  ├── events/  ├── Updated-resorces/  ├── docker-compose.yml  ├── start.sh  └── README.md   `
+### Why YOLOv8n?
 
-Detailed architecture and engineering decisions are documented in:
+Best latency/accuracy tradeoff for CPU-based real-time inference. The challenge prioritises engineering judgement and operational reliability over benchmark-heavy model selection.
 
-*   docs/DESIGN.md
-    
-*   docs/CHOICES.md
-    
+### Re-entry Handling
 
-AI Usage
-========
+The pipeline combines ByteTrack temporal continuity, torso HSV histograms, appearance fingerprinting, and cosine similarity matching to suppress duplicate visitor inflation during short exits and re-entries.
 
-AI tools used during development:
+### Queue Detection
 
-*   Claude
-    
-*   ChatGPT
-    
+Queue anomalies are estimated using billing-zone occupancy, dwell persistence, rolling queue depth, and abandonment heuristics — lightweight but stable enough for operational signals.
 
-AI assistance was primarily used for:
+### Frame Skipping
 
-*   evaluating architecture tradeoffs
-    
-*   refining schema design
-    
-*   reviewing edge cases
-    
-*   debugging deployment/setup issues
-    
-*   validating realtime analytics behaviour
-    
+Running inference on every frame saturated CPU during testing. `FRAME_STEP=3` is the default compromise between real-time responsiveness, stable tracking, and acceptable event fidelity.
+
+---
+
+## Real Issues Encountered
+
+**Git LFS pointer files** — Downloading via ZIP gave invalid `.mp4` pointer files instead of actual clips. Fixed with `git lfs install && git lfs pull`.
+
+**Windows venv paths** — Startup scripts assumed Unix paths (`.venv/bin/python`), which break under Git Bash where Python lives at `.venv/Scripts/python.exe`. Validated and fixed across PowerShell, Git Bash, and Docker.
+
+---
+
+## Project Structure
+
+```
+store-intelligence/
+├── pipeline/           # Detection + ingestion scripts
+├── app/                # FastAPI backend
+├── web/                # React + Vite dashboard
+├── dashboard/          # Terminal dashboard
+├── tests/              # Test suites
+├── docs/               # DESIGN.md, CHOICES.md
+├── events/             # Pre-generated event streams
+├── Updated-resorces/   # CCTV footage (via Git LFS)
+├── docker-compose.yml
+├── start.sh
+└── README.md
+```
+
+Detailed architecture and engineering decisions: [`docs/DESIGN.md`](docs/DESIGN.md) · [`docs/CHOICES.md`](docs/CHOICES.md)
+
+---
+
+## AI Usage
+
+Claude and ChatGPT were used for evaluating architecture tradeoffs, refining schema design, reviewing edge cases, debugging deployment issues, and validating real-time analytics behaviour.
 
 All final implementation decisions, debugging, testing, and tradeoff evaluations were manually reviewed and validated locally.
 
-Notes
-=====
+---
 
-This repository was built exclusively for the Purplle Engineering Hiring Challenge.
-
-The provided CCTV footage is anonymised and challenge-scoped only.
+> Built exclusively for the Purplle Engineering Hiring Challenge. CCTV footage is anonymised and challenge-scoped only.
